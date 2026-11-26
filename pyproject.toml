@@ -1,0 +1,46 @@
+[project]
+name = "sopa"
+version = "1.0.0"
+description = "Official implementation of SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Model via Bilevel Evolutionary Optimization"
+readme = "README.md"
+requires-python = ">=3.9,<3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shen You" }]
+keywords = ["graph", "poisoning-attack", "self-supervised-learning", "evolutionary-algorithm", "ai-safety"]
+classifiers = [
+    "Programming Language :: Python :: 3.9",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch==2.0.1",
+    "dgl==1.1.2",
+    "numpy<2",
+    "scipy",
+    "scikit-learn",
+    "pandas",
+    "pyyaml",
+    "tqdm",
+    "pyswarms==1.3.0",
+    "tensorboard",
+    "tensorboardX",
+    "ogb>=1.3.6",
+]
+
+# torch is pulled from the CUDA 11.8 wheel index.  ``dgl`` resolves from PyPI,
+# which ships the CPU build; for the CUDA build install the matching wheel with
+# the command documented in the README.
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu118" }
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"

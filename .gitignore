@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.eggs/
+
+# Datasets are downloaded on first use
+dataset/
+data/
+
+# Run artefacts
+results/
+log/
+runs/
+*.pkl
+*.pt
+*.pth
+*.csv
+
+# IDE
+.vscode/
+.idea/
+
+# Env
+.env
+.env.*
