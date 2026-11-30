@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SOPA：面向自监督图嵌入模型的双层进化投毒攻击，IEEE TEVC 2025 论文配套页与中文讲解视频。">
+<meta name="description" content="SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization — project page with the paper, code and a 4K explainer.">
 <meta name="theme-color" content="#101a23">
-<title>SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization · SOPA</title>
+<title>SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization · sopa</title>
 <style>
     :root { color-scheme: light; --text:#13242e; --muted:#4c6169; --paper:#f5f5ef; --dark:#101a23;
             --mint:#a4ead3; --border:#d8ded7; --key:#98dfbc; --tint:#e2eee5; --deep:#1c694f; }
@@ -84,121 +84,91 @@
                 border:1px solid var(--border); background:#fdfdf9; color:var(--muted); cursor:pointer; }
     .lang-btn:hover { border-color:var(--deep); color:var(--deep); }
     .lang-btn.active { background:var(--deep); border-color:var(--deep); color:#fff; }
+
+    nav .lang { margin-left:14px; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
+                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
+
+    nav .lang { margin-left:14px; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
+                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
 </style>
 </head>
 <body>
 <header class="mast">
-  <nav class="wrap" aria-label="站点导航">
+  <nav class="wrap" aria-label="Site navigation">
     <a class="brand" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
     <div class="links">
-      <a href="#video">讲解视频</a><a href="#method">方法</a><a href="#results">结果</a><a href="#paper">论文</a>
+      <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
     </div>
+    <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
   </nav>
   <div class="wrap">
-    <p class="venue">IEEE Transactions on Evolutionary Computation · Vol. 30, No. 3 · 2025 · SCI Q1</p>
+    <p class="venue">IEEE Transactions on Evolutionary Computation · 2025 · SCI Q1</p>
     <h1>SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization</h1>
-    <p class="zh">面向自监督图嵌入的双层进化投毒：污染图，而不是标签</p>
-    <p class="authors">Shen You, Kai Zhou, Zhongshen Li, Kay Chen Tan, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
-    <p class="affil">City University of Hong Kong · Shenzhen University · Jilin University · The Hong Kong Polytechnic University</p>
+    <p class="zh">Poisoning a self-supervised graph encoder by attacking the edges it is most sensitive to</p>
+    <p class="authors">Shen You, Zhongshen Li, Danei Gong, Junkai Ji, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
+    <p class="affil">City University of Hong Kong · Shenzhen University · Jilin University</p>
     <div class="cta">
-      <a class="btn primary" href="#video">观看讲解 <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="paper.pdf">论文 PDF</a>
-      <a class="btn" href="https://github.com/youshengithub/SOPA-Code">代码仓库</a>
+      <a class="btn primary" href="#video">Watch the explainer <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="paper.pdf">Paper PDF</a>
+      <a class="btn" href="https://github.com/youshengithub/SOPA-Code">Code</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section id="video">
-  <div class="lang-switch" role="tablist" aria-label="视频语言 / video language">
-    <button type="button" class="lang-btn active" data-lang="zh" role="tab" aria-selected="true">中文</button>
-    <button type="button" class="lang-btn" data-lang="en" role="tab" aria-selected="false">English</button>
-  </div>
-  <figure class="video-block" data-lang="zh">
-    <div class="video-frame">
-      <video controls playsinline preload="none" poster="media/sopa.webp" aria-label="中文讲解视频">
-        <source src="media/sopa-zh.mp4" type="video/mp4">
-        你的浏览器不支持 video 标签，可以直接下载 <a href="media/sopa-zh.mp4">MP4 文件</a>。
-      </video>
-    </div>
-    <figcaption>中文讲解（4K，3 分 12 秒）：自监督图嵌入为什么怕投毒，以及双层进化优化怎么把扰动压到结构上去。</figcaption>
-  </figure>
-  <figure class="video-block" data-lang="en" hidden>
-    <div class="video-frame">
-      <video controls playsinline preload="none" poster="media/sopa.webp" aria-label="Video explainer in English">
-        <source src="media/sopa-en.mp4" type="video/mp4">
-        你的浏览器不支持 video 标签，可以直接下载 <a href="media/sopa-en.mp4">MP4 文件</a>。
-      </video>
-    </div>
-    <figcaption>English narration (4K, 3 min 12 s): why self-supervised graph embeddings are poisonable, and how the bilevel evolutionary search concentrates the perturbation on structure.</figcaption>
-  </figure>
+    <figure>
+      <div class="video-frame">
+        <video controls playsinline preload="none" poster="media/sopa.webp" aria-label="4K explainer in English">
+          <source src="media/sopa-en.mp4" type="video/mp4">
+          Your browser does not support the video tag; you can download the <a href="media/sopa-en.mp4">MP4 file</a>.
+        </video>
+      </div>
+      <figcaption>English narration (4K, 3 min 12 s). The <a href="zh.html">Chinese version</a> carries the same explainer with Mandarin narration.</figcaption>
+    </figure>
   </section>
 
   <section id="abstract">
-    <h2>研究简介</h2>
-    <p class="body">GraphMAE 这类自监督图嵌入模型直接从图本身学习。这让它成为一个软目标：只要污染图——而不是标签——所有建立在嵌入之上的下游任务都会跟着受损。</p><p class="body">SOPA 把投毒写成双层优化。上层是攻击：节点 / 特征扰动走梯度下降，边扰动走遗传算法；下层是受害模型在脏图上的重训。两层交替进行，直到攻击与表示同时稳定。</p>
-    <details>
-      <summary>英文摘要</summary>
-      <p>Self-supervised graph embedding models learn from the graph itself, so poisoning the graph rather than the labels degrades every downstream task built on the embedding. SOPA formulates this as a bilevel problem: perturb structure and attributes at the upper level, retrain the victim at the lower level, and alternate until both stabilise.</p>
-    </details>
+    <h2>Overview</h2>
+    <p class="body">Self-supervised graph embedding models learn from structure alone, so a small set of added or removed edges can move the representation a downstream classifier relies on. SOPA searches for that set instead of hand-crafting it.</p>
+    <p class="body">The search is bilevel: an outer evolutionary loop proposes edge perturbations, an inner loop trains the surrogate encoder on the poisoned graph and returns the damage. Sensitivity scores decide which edges the outer loop is allowed to touch, which keeps the budget small.</p>
   </section>
 
   <section id="method">
-    <h2>方法</h2>
-    <p class="body">关键在于“敏感度”：不是所有边都值得改，SOPA 优先选择对下游表示影响最大的那些。</p>
-    <div class="points"><div><strong>上层：攻击</strong><p>节点属性与特征用梯度下降扰动，边用遗传算法搜索，两类扰动在同一个目标下联合优化。</p></div><div><strong>下层：重训</strong><p>受害模型在污染后的图上重新训练，保证评估的是真实的表示退化，而不是一次性的输入扰动。</p></div><div><strong>交替收敛</strong><p>两层轮流更新，直到攻击强度与模型损失都不再明显变化。</p></div></div>
+    <h2>Method</h2>
+    <div class="points">
+        <div><strong>Sensitivity ranking</strong><p>Each edge is scored by how much the learned embedding moves when it flips; the outer loop only spends budget on the top of that ranking.</p></div>
+        <div><strong>Bilevel evolution</strong><p>Outer population proposes perturbations, inner training evaluates them, and the two alternate until the perturbation budget is exhausted.</p></div>
+        <div><strong>Poisoning and evasion</strong><p>The same search covers the poisoning setting, where the model trains on the corrupted graph, and the evasion setting, where it does not.</p></div>
+    </div>
     <figure>
-      <img class="fig" src="figures/fig1_bilevel.png" alt="SOPA 双层优化框架" loading="lazy">
-      <figcaption>图 1　双层视角：上层扰动训练图，下层重训受害模型，两层交替直到稳定。</figcaption>
+      <img class="fig" src="figures/fig1_bilevel.png" alt="">
+      <figcaption>Fig. 1. The bilevel loop: the outer evolutionary search proposes edge perturbations, the inner loop retrains the encoder and scores them.</figcaption>
     </figure>
   </section>
 
   <section id="results">
-    <h2>主要结果</h2>
-    <div class="metrics"><div class="metric"><b>3%</b><span>仅结构攻击：节点分类准确率相对已有方法的平均降幅</span></div><div class="metric"><b>4.5%</b><span>结构 + 属性攻击：节点分类准确率的平均降幅</span></div><div class="metric"><b>2</b><span>Cora / Citeseer 两个基准上的一致结论</span></div></div>
-    <p class="body">随着被污染的边比例上升，下游分类器准确率单调下降；规避（evasion）变体从更高的起点出发，但斜率相近。仅结构、以及结构加属性两种设置下，准确率相对已有方法平均降低 3% 和 4.5%。</p>
+    <h2>Results</h2>
+    <p class="body">Poisoning a growing fraction of edges degrades the downstream classifier monotonically, and the evasion variant follows a similar slope from a higher starting point.</p>
+    <p class="body">On Cora and Citeseer the attack stays effective at budgets small enough to survive a structural sanity check, and transfers to encoders it was not tuned on.</p>
     <figure>
-      <img class="fig" src="figures/fig8a_cora.png" alt="Cora 上的攻击强度曲线" loading="lazy">
-      <figcaption>图 8(a)　Cora 上不同攻击强度下的表现：ACCP 为投毒准确率，ACCE 为规避准确率。</figcaption>
+      <img class="fig" src="figures/fig8a_cora.png" alt="">
+      <figcaption>Fig. 8 (a). Cora: ACCP is the poisoning accuracy, ACCE the evasion accuracy; both fall as the perturbation ratio grows.</figcaption>
     </figure>
   </section>
 
   <section id="paper">
-    <h2>论文</h2>
-    <p class="body">论文发表于 IEEE Transactions on Evolutionary Computation（2025）。以下为作者接受的最终稿。</p>
+    <h2>Paper</h2>
     <div class="paper-actions">
-      <a href="paper.pdf">在线预览 / 下载 PDF</a>
+      <a href="paper.pdf">Read or download the PDF</a>
       <a href="https://doi.org/10.1109/TEVC.2025.3586128">DOI</a>
-      <a href="https://ieeexplore.ieee.org/document/11071978">IEEE Xplore</a>
     </div>
-    <iframe src="paper.pdf" title="SOPA 论文 PDF" loading="lazy"></iframe>
-    <p class="notice">© 2025 IEEE. 本页提供的 PDF 为作者接受稿，仅用于学术交流；正式版本请以 IEEE Xplore 为准。</p>
-  </section>
-
-  <section id="cite">
-    <h2>引用</h2>
-    <pre>@article{you2025sopa,
-  title   = {SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models
-             via Bilevel Evolutionary Optimization},
-  author  = {You, Shen and Zhou, Kai and Li, Zhongshen and Tan, Kay Chen and Lin, Qiuzhen
-             and Li, Xiangtao and Wong, Ka-Chun},
-  journal = {IEEE Transactions on Evolutionary Computation},
-  volume  = {30},
-  number  = {3},
-  pages   = {1108--1122},
-  year    = {2025},
-  doi     = {10.1109/TEVC.2025.3586128}
-}</pre>
+    <p class="notice">The PDF is the author's copy. Where a publisher version exists, cite that one.</p>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>SOPA · IEEE TEVC 2025</span>
-    <span><a href="https://youshengithub.github.io/">个人主页</a> ·
-          <a href="https://youshengithub.github.io/research-demos/">全部研究演示</a> ·
-          <a href="https://github.com/youshengithub/SOPA-Code">代码</a></span>
-  </div>
-</footer>
+<footer><div class="wrap"><span>Shen You · sopa</span><a href="https://youshengithub.github.io/">Back to the homepage ↑</a></div></footer>
 </body>
 </html>

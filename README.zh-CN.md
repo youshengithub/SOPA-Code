@@ -2,6 +2,8 @@
 
 # SOPA
 
+**[English](README.md) · [中文](README.zh-CN.md)**
+
 **面向自监督图嵌入模型的敏感度导向投毒攻击：基于双层进化优化**
 
 [![IEEE](https://img.shields.io/badge/IEEE%20Xplore-11071978-1f4e9c)](https://ieeexplore.ieee.org/document/11071978)

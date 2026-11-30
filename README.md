@@ -2,6 +2,8 @@
 
 # SOPA
 
+**[English](README.md) · [中文](README.zh-CN.md)**
+
 **Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization**
 
 [![IEEE](https://img.shields.io/badge/IEEE%20Xplore-11071978-1f4e9c)](https://ieeexplore.ieee.org/document/11071978)
