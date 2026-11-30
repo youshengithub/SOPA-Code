@@ -11,6 +11,8 @@
 
 *Official implementation of the paper published in IEEE Transactions on Evolutionary Computation.*
 
+**[Project page](https://youshengithub.github.io/SOPA-Code/) · [Video explainer](https://youshengithub.github.io/SOPA-Code/#video) · [Paper PDF](https://youshengithub.github.io/SOPA-Code/paper.pdf)**
+
 </div>
 
 ---
