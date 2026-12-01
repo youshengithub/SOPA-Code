@@ -1,174 +1,123 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization — project page with the paper, code and a 4K explainer.">
-<meta name="theme-color" content="#101a23">
-<title>SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization · sopa</title>
-<style>
-    :root { color-scheme: light; --text:#13242e; --muted:#4c6169; --paper:#f5f5ef; --dark:#101a23;
-            --mint:#a4ead3; --border:#d8ded7; --key:#98dfbc; --tint:#e2eee5; --deep:#1c694f; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin:0; background:var(--paper); color:var(--text);
-           font:17px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif; }
-    a { color:inherit; }
-    a:focus-visible, video:focus-visible { outline:3px solid #049b76; outline-offset:4px; }
-    .wrap { width:min(1040px, calc(100% - 56px)); margin-inline:auto; }
-    header.mast { background:var(--dark); color:#f8f9f4; padding-bottom:58px; }
-    nav { display:flex; align-items:center; justify-content:space-between; gap:16px;
-          min-height:64px; border-bottom:1px solid #2b3d44; font-size:.92rem; }
-    nav .brand { font-weight:750; letter-spacing:.01em; text-decoration:none; }
-    nav .brand span { color:#a8bdb8; font-size:.84rem; margin-left:9px; font-weight:500; }
-    nav .links { display:flex; gap:clamp(14px,3vw,30px); color:#c9d8d5; }
-    nav .links a { text-decoration:none; }
-    nav .links a:hover, footer a:hover { color:var(--mint); }
-    .venue { display:inline-block; margin-top:46px; padding:5px 13px; border-radius:999px;
-             background:color-mix(in srgb, var(--key) 16%, transparent);
-             border:1px solid color-mix(in srgb, var(--key) 42%, transparent);
-             color:var(--key); font-size:.79rem; font-weight:720; letter-spacing:.02em; }
-    h1 { font-size:clamp(1.85rem,4.1vw,2.95rem); line-height:1.22; letter-spacing:-.035em;
-         margin:18px 0 10px; max-width:24ch; }
-    .zh { font-size:clamp(1.02rem,1.9vw,1.26rem); color:#c6d5d2; margin:0 0 20px; }
-    .authors { color:#a9bdb9; font-size:.94rem; max-width:78ch; margin:0 0 8px; }
-    .affil { color:#7e948f; font-size:.85rem; margin:0; }
-    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
-    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:8px;
-           font-weight:720; font-size:.93rem; border:1px solid #3a4d54; color:#e9f2ef;
-           text-decoration:none; }
-    .btn.primary { background:var(--mint); color:#0c2521; border-color:transparent; }
-    .btn:hover { border-color:var(--mint); }
-    main { padding:52px 0 72px; }
-    section { margin-bottom:56px; scroll-margin-top:24px; }
-    h2 { font-size:1.42rem; letter-spacing:-.02em; margin:0 0 16px; display:flex; align-items:center; gap:11px; }
-    h2::before { content:""; width:9px; height:21px; background:var(--key); border-radius:2px; }
-    p.body { color:var(--muted); margin:0 0 14px; }
-    figure { margin:0; }
-    .video-frame { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f1a21; }
-    video { display:block; width:100%; aspect-ratio:16/9; background:#0f1a21; }
-    figcaption { font-size:.85rem; color:var(--muted); margin-top:10px; }
-    .points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 8px; }
-    .points div { border:1px solid var(--border); border-radius:12px; padding:15px 17px; background:#fdfdf9; }
-    .points strong { display:block; color:var(--deep); font-size:.94rem; margin-bottom:6px; }
-    .points p { margin:0; font-size:.89rem; color:var(--muted); line-height:1.6; }
-    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:4px 0 26px; }
-    .metric { background:var(--tint); border-radius:12px; padding:15px 17px; }
-    .metric b { display:block; font-size:clamp(1.45rem,2.8vw,2rem); letter-spacing:-.03em;
-                color:var(--deep); line-height:1.15; }
-    .metric span { font-size:.85rem; color:var(--muted); }
-    img.fig { width:100%; display:block; border:1px solid var(--border); border-radius:12px; background:#fff; }
-    .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    iframe { width:100%; height:720px; border:1px solid var(--border); border-radius:12px; background:#fff; }
-    .paper-actions { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 16px; font-size:.9rem; font-weight:700; }
-    .paper-actions a { color:var(--deep); }
-    .notice { font-size:.8rem; color:#7a8d92; border-left:3px solid var(--border); padding-left:12px; }
-    pre { background:#0f1a21; color:#d8e6e2; padding:18px 20px; border-radius:12px;
-          overflow:auto; font-size:.8rem; line-height:1.6; }
-    details { margin-top:12px; }
-    summary { cursor:pointer; color:var(--deep); font-weight:680; font-size:.91rem; }
-    details p { color:var(--muted); font-size:.92rem; }
-    footer { background:var(--dark); color:#c9d8d5; font-size:.84rem; padding:24px 0; }
-    footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    footer a { color:#c9d8d5; text-decoration:none; }
-    @media (max-width:820px) {
-      .wrap { width:calc(100% - 34px); }
-      nav .links { display:none; }
-      .points, .metrics, .pair { grid-template-columns:1fr; }
-      iframe { height:460px; }
-    }
-
-    /* bilingual video switch */
-    .lang-switch { display:flex; gap:8px; margin:0 0 14px; }
-    .lang-btn { font:inherit; font-size:.86rem; font-weight:700; padding:7px 16px; border-radius:999px;
-                border:1px solid var(--border); background:#fdfdf9; color:var(--muted); cursor:pointer; }
-    .lang-btn:hover { border-color:var(--deep); color:var(--deep); }
-    .lang-btn.active { background:var(--deep); border-color:var(--deep); color:#fff; }
-
-    nav .lang { margin-left:auto; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
-                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
-    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
-
-    nav .lang { margin-left:auto; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
-                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
-    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Poisoning a self-supervised graph model is a two-level problem: you choose edges and attributes, the defender retrains. SOPA solves the levels with di">
+  <title>SOPA · Shen You</title>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<header class="mast">
-  <nav class="wrap" aria-label="Site navigation">
-    <a class="brand" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
-    <div class="links">
-      <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
-    </div>
-    <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
-  </nav>
-  <div class="wrap">
-    <p class="venue">IEEE Transactions on Evolutionary Computation · 2025 · SCI Q1</p>
-    <h1>SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Models via Bilevel Evolutionary Optimization</h1>
-    <p class="zh">Poisoning a self-supervised graph encoder by attacking the edges it is most sensitive to</p>
-    <p class="authors">Shen You, Zhongshen Li, Danei Gong, Junkai Ji, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
-    <p class="affil">City University of Hong Kong · Shenzhen University · Jilin University</p>
-    <div class="cta">
-      <a class="btn primary" href="#video">Watch the explainer <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="paper.pdf">Paper PDF</a>
-      <a class="btn" href="https://github.com/youshengithub/SOPA-Code">Code</a>
-    </div>
-  </div>
-</header>
+<body class="green">
+  <header class="mast">
+    <nav class="wrap">
+      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
+      <div class="links"><a href="#video">Video</a><a href="#background">Background</a><a href="#method">Method</a><a href="#results">Results</a></div>
+      <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
+    </nav>
+    <section class="wrap hero">
+      <p class="kicker">IEEE TEVC 2025</p>
+      <h1>SOPA: Sensitivity-Oriented Poisoning Attack for Self-Supervised Graph Embedding Model via Bilevel Evolutionary Optimization</h1>
+      <p class="lead">Poisoning a self-supervised graph model is a two-level problem: you choose edges and attributes, the defender retrains. SOPA solves the levels with different tools — evolutionary search outside, gradient descent inside — and aims the perturbation where it propagates furthest.</p>
+      <p class="byline">Shen You, Kai Zhou, Zhongshen Li, Kay Chen Tan, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong · IEEE Transactions on Evolutionary Computation</p>
+      <div class="cta">
+        <a class="btn primary" href="#video">Watch the explainer ↓</a>
+        <a class="btn" href="https://github.com/youshengithub/SOPA-Code">Code</a>
+        <a class="btn" href="https://ieeexplore.ieee.org/document/10684800">Paper</a>
 
-<main class="wrap">
-  <section id="video">
-    <figure>
-      <div class="video-frame">
-        <video controls playsinline preload="none" poster="media/sopa.webp" aria-label="4K explainer in English">
-          <source src="media/sopa-en.mp4" type="video/mp4">
-          Your browser does not support the video tag; you can download the <a href="media/sopa-en.mp4">MP4 file</a>.
-        </video>
       </div>
-      <figcaption>English narration (4K, 3 min 12 s). The <a href="zh.html">Chinese version</a> carries the same explainer with Mandarin narration.</figcaption>
-    </figure>
-  </section>
+    </section>
+  </header>
 
-  <section id="abstract">
-    <h2>Overview</h2>
-    <p class="body">Self-supervised graph embedding models learn from structure alone, so a small set of added or removed edges can move the representation a downstream classifier relies on. SOPA searches for that set instead of hand-crafting it.</p>
-    <p class="body">The search is bilevel: an outer evolutionary loop proposes edge perturbations, an inner loop trains the surrogate encoder on the poisoned graph and returns the damage. Sensitivity scores decide which edges the outer loop is allowed to touch, which keeps the budget small.</p>
-  </section>
+  <main class="wrap">
+    <section id="video">
+      <div class="sec-head"><span class="num">01</span><h2>The 4K explainer</h2><p>Four minutes, English narration.</p></div>
+      <figure>
+        <div class="video-frame">
+          <video controls playsinline preload="none" poster="media/sopa.webp" aria-label="SOPA">
+            <source src="media/sopa-en.mp4" type="video/mp4">
+            Your browser cannot play the video; download the <a href="media/sopa-en.mp4">MP4</a>.
+          </video>
+        </div>
+      </figure>
+    </section>
 
-  <section id="method">
-    <h2>Method</h2>
-    <div class="points">
-        <div><strong>Sensitivity ranking</strong><p>Each edge is scored by how much the learned embedding moves when it flips; the outer loop only spends budget on the top of that ranking.</p></div>
-        <div><strong>Bilevel evolution</strong><p>Outer population proposes perturbations, inner training evaluates them, and the two alternate until the perturbation budget is exhausted.</p></div>
-        <div><strong>Poisoning and evasion</strong><p>The same search covers the poisoning setting, where the model trains on the corrupted graph, and the evasion setting, where it does not.</p></div>
+    <section id="background">
+      <div class="sec-head"><span class="num">02</span><h2>Why this is hard</h2><p>The problem the paper is aimed at.</p></div>
+      <div class="two-col">
+        <div>        <p class="body">GraphMAE-style models learn by reconstructing masked features, so they never see labels. That is what makes them useful as upstream encoders — and what makes a poisoned graph hard to catch: nothing in the training loop checks the perturbation against ground truth.</p>
+        <p class="body">Attacking them is awkward in three ways. The search space is discrete and non-convex; in some architectures the adjacency matrix never enters the computation, so there is no gradient to take; and gradient-free methods need thousands of queries. Most prior work also perturbs either structure or features, while a real attacker does both.</p></div>
+        <div class="callout">SOPA's framing: the attacker's objective depends on a model that has already been retrained on the poisoned graph, so the attack has to be evaluated after the retraining, not on a frozen victim.</div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="sec-head"><span class="num">03</span><h2>How it works</h2><p>Two levels, two solvers, and a sensitivity map that says where to look.</p></div>
+      <figure class="fig-lg">
+        <img src="figures/fig2_framework.png" alt="SOPA: Sensitivity-Oriented Poisoning Att" loading="lazy">
+        <figcaption>Framework: sensitivity analysis feeds the bilevel loop, which alternates between perturbation search and victim retraining.</figcaption>
+      </figure>
+      <div class="steps" style="margin-top:22px;">
+<div class="step"><strong>Upper level: evolve the perturbation</strong><p>A genetic algorithm searches over which edges to flip and which attributes to shift; the decision variables are the edge mask and the attribute delta.</p></div>
+<div class="step"><strong>Lower level: retrain the victim</strong><p>The graph embedding model is trained to convergence on the poisoned graph, so the score reflects the attack after the defender has done their work.</p></div>
+<div class="step"><strong>Sensitivity orients the search</strong><p>Edge sensitivity measures how far a change propagates through the graph; attribute gradients say which features matter. Both shrink the space the evolutionary loop has to cover.</p></div>
+<div class="step"><strong>Degrade the representation, not just the edges</strong><p>Feature variance and feature sensitivity push the embedding's statistics so the representation becomes less discriminative for whatever model sits downstream.</p></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="sec-head"><span class="num">04</span><h2>What the experiments show</h2><p>All numbers from the manuscript.</p></div>
+      <table class="kv kv-wide">
+          <tr><th>Datasets</th><td>Cora, CiteSeer, PubMed, BlogCatalog</td></tr>
+          <tr><th>Victims</th><td>GMAE (self-supervised), GCN</td></tr>
+          <tr><th>Baselines</th><td>Meta, Dice, Random, Node-embed, PGD, Minmax, Nettack, IG-attack, Rnd</td></tr>
+          <tr><th>Metrics</th><td>ACCP / ACCE, AUC / AP, ACC / NMI / ARI / F1, GTL, runtime</td></tr>
+          <tr><th>Hardware</th><td>2 × RTX 4090D, Xeon Gold 5218</td></tr>
+      </table>
+      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
+            <table class="tbl">
+              <caption>Clean accuracy before any attack — the reference line every poisoning result is read against.</caption>
+              <thead><tr><th>Model</th><th>Cora</th><th>CiteSeer</th><th>PubMed</th></tr></thead>
+              <tbody>
+            <tr><td>GMAE (self-supervised)</td><td>84.21%</td><td>73.41%</td><td>82.82%</td></tr>
+            <tr><td>GCN</td><td>83.52%</td><td>72.94%</td><td>82.46%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-wrap" style="margin-bottom:26px;">
+            <table class="tbl">
+              <caption>Ablation: how much each operator adds, measured as attack effectiveness over the version that drops it.</caption>
+              <thead><tr><th>Setting</th><th>Removed operator</th><th>Gain</th></tr></thead>
+              <tbody>
+            <tr><td>Edges only</td><td>feature sensitivity</td><td class="best">+2.62%</td></tr>
+            <tr><td>Edges only</td><td>edge sensitivity</td><td>+2.56%</td></tr>
+            <tr><td>Edges only</td><td>feature variance</td><td>+3.12%</td></tr>
+            <tr><td>Edges + attributes</td><td>feature sensitivity</td><td class="best">+5.15%</td></tr>
+            <tr><td>Edges + attributes</td><td>node sensitivity</td><td>+1.83%</td></tr>
+            <tr><td>Edges + attributes</td><td>feature variance</td><td>+2.74%</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+      <div class="gallery" style="margin-top:30px;">
+        <figure><img src="figures/fig1_bilevel.png" alt="" loading="lazy"><figcaption>The two levels: the attacker's graph and the defender's retraining loop, coupled through the poisoned graph.</figcaption></figure>
+        <figure><img src="figures/fig8a_cora.png" alt="" loading="lazy"><figcaption>Accuracy against the number of perturbed edges on Cora. The curve keeps falling; there is no plateau to hide behind.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="takeaways">
+      <div class="sec-head"><span class="num">05</span><h2>What to take away</h2><p>Three points, in plain terms.</p></div>
+      <div class="takeaways">
+        <div class="take"><b>Averaged over four datasets</b><p>Node-classification accuracy drops 3% against existing methods on structure-only attacks, and 4.5% when attributes move too.</p></div>
+        <div class="take"><b>Sensitivity is the efficiency trick</b><p>Without it the evolutionary loop spends its budget on edges that barely propagate.</p></div>
+        <div class="take"><b>Poisoning is judged after retraining</b><p>Evasion numbers are always better; that is exactly why poisoning numbers are the honest ones.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Shen You · Research demos</span>
+      <a href="https://youshengithub.github.io/research-demos/">Back to the demos ↑</a>
     </div>
-    <figure>
-      <img class="fig" src="figures/fig1_bilevel.png" alt="">
-      <figcaption>Fig. 1. The bilevel loop: the outer evolutionary search proposes edge perturbations, the inner loop retrains the encoder and scores them.</figcaption>
-    </figure>
-  </section>
-
-  <section id="results">
-    <h2>Results</h2>
-    <p class="body">Poisoning a growing fraction of edges degrades the downstream classifier monotonically, and the evasion variant follows a similar slope from a higher starting point.</p>
-    <p class="body">On Cora and Citeseer the attack stays effective at budgets small enough to survive a structural sanity check, and transfers to encoders it was not tuned on.</p>
-    <figure>
-      <img class="fig" src="figures/fig8a_cora.png" alt="">
-      <figcaption>Fig. 8 (a). Cora: ACCP is the poisoning accuracy, ACCE the evasion accuracy; both fall as the perturbation ratio grows.</figcaption>
-    </figure>
-  </section>
-
-  <section id="paper">
-    <h2>Paper</h2>
-    <div class="paper-actions">
-      <a href="paper.pdf">Read or download the PDF</a>
-      <a href="https://doi.org/10.1109/TEVC.2025.3586128">DOI</a>
-    </div>
-    <p class="notice">The PDF is the author's copy. Where a publisher version exists, cite that one.</p>
-  </section>
-</main>
-
-<footer><div class="wrap"><span>Shen You · sopa</span><a href="https://youshengithub.github.io/">Back to the homepage ↑</a></div></footer>
+  </footer>
 </body>
 </html>
