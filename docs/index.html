@@ -65,7 +65,7 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">04</span><h2>What the experiments show</h2><p>All numbers from the manuscript.</p></div>
+      <div class="sec-head"><span class="num">04</span><h2>What the experiments show</h2><p>Results exactly as printed in the paper.</p></div>
       <table class="kv kv-wide">
           <tr><th>Datasets</th><td>Cora, CiteSeer, PubMed, BlogCatalog</td></tr>
           <tr><th>Victims</th><td>GMAE (self-supervised), GCN</td></tr>
@@ -73,30 +73,25 @@
           <tr><th>Metrics</th><td>ACCP / ACCE, AUC / AP, ACC / NMI / ARI / F1, GTL, runtime</td></tr>
           <tr><th>Hardware</th><td>2 × RTX 4090D, Xeon Gold 5218</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>Clean accuracy before any attack — the reference line every poisoning result is read against.</caption>
-              <thead><tr><th>Model</th><th>Cora</th><th>CiteSeer</th><th>PubMed</th></tr></thead>
-              <tbody>
-            <tr><td>GMAE (self-supervised)</td><td>84.21%</td><td>73.41%</td><td>82.82%</td></tr>
-            <tr><td>GCN</td><td>83.52%</td><td>72.94%</td><td>82.46%</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>Ablation: how much each operator adds, measured as attack effectiveness over the version that drops it.</caption>
-              <thead><tr><th>Setting</th><th>Removed operator</th><th>Gain</th></tr></thead>
-              <tbody>
-            <tr><td>Edges only</td><td>feature sensitivity</td><td class="best">+2.62%</td></tr>
-            <tr><td>Edges only</td><td>edge sensitivity</td><td>+2.56%</td></tr>
-            <tr><td>Edges only</td><td>feature variance</td><td>+3.12%</td></tr>
-            <tr><td>Edges + attributes</td><td>feature sensitivity</td><td class="best">+5.15%</td></tr>
-            <tr><td>Edges + attributes</td><td>node sensitivity</td><td>+1.83%</td></tr>
-            <tr><td>Edges + attributes</td><td>feature variance</td><td>+2.74%</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+        <figure class="ptab">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="Table I" loading="lazy"></a>
+          <figcaption><b>Table I.</b> Clean accuracy of the victim models before any poisoning — the line every result is read against.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="Table IV" loading="lazy"></a>
+          <figcaption><b>Table IV.</b> Ablation on the sensitivity terms, on Cora, CiteSeer and Pubmed.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="Table V" loading="lazy"></a>
+          <figcaption><b>Table V.</b> Perturbing 1% of the edges in CiteSeer, against nine baselines.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="Table VII" loading="lazy"></a>
+          <figcaption><b>Table VII.</b> Attacking edges and node attributes together.</figcaption>
+        </figure>
+      </div>
+
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/fig1_bilevel.png" alt="" loading="lazy"><figcaption>The two levels: the attacker's graph and the defender's retraining loop, coupled through the poisoned graph.</figcaption></figure>
         <figure><img src="figures/fig8a_cora.png" alt="" loading="lazy"><figcaption>Accuracy against the number of perturbed edges on Cora. The curve keeps falling; there is no plateau to hide behind.</figcaption></figure>

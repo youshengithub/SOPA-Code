@@ -65,7 +65,7 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">04</span><h2>实验说明了什么</h2><p>数字均取自论文。</p></div>
+      <div class="sec-head"><span class="num">04</span><h2>实验说明了什么</h2><p>结果均取自论文原文，未做二次加工。</p></div>
       <table class="kv kv-wide">
           <tr><th>数据集</th><td>Cora、CiteSeer、PubMed、BlogCatalog</td></tr>
           <tr><th>受害模型</th><td>GMAE（自监督）、GCN</td></tr>
@@ -73,30 +73,25 @@
           <tr><th>指标</th><td>ACCP / ACCE、AUC / AP、ACC / NMI / ARI / F1、GTL、运行时间</td></tr>
           <tr><th>硬件</th><td>2 × RTX 4090D，Xeon Gold 5218</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>攻击前的干净准确率 —— 所有投毒结果都是相对这条线来读的。</caption>
-              <thead><tr><th>模型</th><th>Cora</th><th>CiteSeer</th><th>PubMed</th></tr></thead>
-              <tbody>
-            <tr><td>GMAE (self-supervised)</td><td>84.21%</td><td>73.41%</td><td>82.82%</td></tr>
-            <tr><td>GCN</td><td>83.52%</td><td>72.94%</td><td>82.46%</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>消融：每个算子带来多少增益，用相对去掉它的版本衡量。</caption>
-              <thead><tr><th>设置</th><th>去掉的算子</th><th>增益</th></tr></thead>
-              <tbody>
-            <tr><td>Edges only</td><td>feature sensitivity</td><td class="best">+2.62%</td></tr>
-            <tr><td>Edges only</td><td>edge sensitivity</td><td>+2.56%</td></tr>
-            <tr><td>Edges only</td><td>feature variance</td><td>+3.12%</td></tr>
-            <tr><td>Edges + attributes</td><td>feature sensitivity</td><td class="best">+5.15%</td></tr>
-            <tr><td>Edges + attributes</td><td>node sensitivity</td><td>+1.83%</td></tr>
-            <tr><td>Edges + attributes</td><td>feature variance</td><td>+2.74%</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+        <figure class="ptab">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="表 I" loading="lazy"></a>
+          <figcaption><b>表 I.</b> 投毒前受害模型的干净准确率 —— 所有结果都对照这条线来读。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="表 IV" loading="lazy"></a>
+          <figcaption><b>表 IV.</b> 敏感度各项的消融（Cora、CiteSeer、Pubmed）。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="表 V" loading="lazy"></a>
+          <figcaption><b>表 V.</b> 在 CiteSeer 上扰动 1% 的边，与九个基线对比。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="表 VII" loading="lazy"></a>
+          <figcaption><b>表 VII.</b> 同时攻击边与节点属性。</figcaption>
+        </figure>
+      </div>
+
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/fig1_bilevel.png" alt="" loading="lazy"><figcaption>上下两层：攻击者的图与防御者的重训循环，通过投毒图耦合在一起。</figcaption></figure>
         <figure><img src="figures/fig8a_cora.png" alt="" loading="lazy"><figcaption>Cora 上准确率随扰动边数的变化。曲线一路下滑，没有可以躲的平台期。</figcaption></figure>
